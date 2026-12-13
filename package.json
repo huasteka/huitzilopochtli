@@ -1,5 +1,5 @@
 {
-  "package": "private",
+  "private": true,
   "name": "huitzilopochtli",
   "version": "1.0.0",
   "description": "An open source purchases and sales management API",
@@ -16,6 +16,6 @@
     "url": "https://github.com/huasteka/huitzilopochtli.git"
   },
   "dependencies": {
-    "apidoc": "~0.50.1"
+    "apidoc": "^1.2.0"
   }
 }
