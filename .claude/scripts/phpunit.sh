@@ -62,7 +62,7 @@ fi
 
 ready=0
 for _ in $(seq 1 60); do
-  if docker exec "$DB_CONTAINER" pg_isready -U postgres -d "$DB_NAME" >/dev/null 2>&1; then
+  if docker exec "$DB_CONTAINER" pg_isready -h 127.0.0.1 -U postgres -d "$DB_NAME" >/dev/null 2>&1; then
     ready=1
     break
   fi
