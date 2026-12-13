@@ -9,3 +9,4 @@ Homestead.yaml
 .phpunit.result.cache
 
 .claude/settings.local.json
+DIAGNOSTIC.md
