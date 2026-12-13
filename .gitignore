@@ -6,4 +6,7 @@ Homestead.yaml
 .env
 /public
 /node_modules
+.phpunit.result.cache
 
+.claude/settings.local.json
+DIAGNOSTIC.md

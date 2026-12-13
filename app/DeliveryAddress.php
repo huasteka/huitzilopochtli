@@ -2,8 +2,12 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 final class DeliveryAddress extends Contactable
 {
+
+    use HasFactory;
 
     const IS_DEFAULT = 'is_default';
     

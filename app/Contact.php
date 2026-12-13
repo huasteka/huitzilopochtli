@@ -2,11 +2,14 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 final class Contact extends Model
 {
-    
+
+    use HasFactory;
+
     const PHONE = 'phone';
     const ADDRESS = 'address';
     const ADDRESS_COMPLEMENT = 'address_complement';

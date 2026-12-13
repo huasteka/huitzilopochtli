@@ -14,7 +14,7 @@ jobs:
     docker:
       # Specify the version you desire here
       # See: https://circleci.com/developer/images/image/cimg/base
-      - image: cimg/php:7.4.33
+      - image: cimg/php:8.3
       - image: cimg/postgres:9.6
         environment:
           POSTGRES_DB: huitzilopochtli_test
@@ -29,9 +29,8 @@ jobs:
       DB_DATABASE: huitzilopochtli_test 
       DB_USERNAME: postgres 
       CACHE_DRIVER: file 
-      QUEUE_DRIVER: sync
+      QUEUE_CONNECTION: sync
       XDEBUG_MODE: coverage
-      CC_TEST_REPORTER_ID: dd59bebb5353eb14190743ab2ca416d13e31733e760c47fb376ef3565f0679ea
 
     # Add steps to the job
     # See: https://circleci.com/docs/jobs-steps/#steps-overview & https://circleci.com/docs/configuration-reference/#steps
@@ -39,7 +38,7 @@ jobs:
       # Checkout the code as the first step.
       - checkout
       - php/install-composer:
-          install-version: 2.7.7
+          install-version: 2.8.12
       - php/install-packages
       - run:
           name: "Wait for PostgreSQL"
@@ -51,19 +50,11 @@ jobs:
           name: "Install and enable XDebug"
           command: |
             sudo pecl channel-update pecl.php.net
-            sudo pecl install xdebug-3.0.4
+            sudo pecl install xdebug
             sudo docker-php-ext-enable xdebug
       - run:
-          name: "Setup Code Climate"
-          command: |
-            curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
-            chmod +x ./cc-test-reporter
-      - run:
-          name: "Generate and Upload Coverage Report"
-          command: |
-            ./cc-test-reporter before-build
-            composer test
-            ./cc-test-reporter after-build --coverage-input-type clover --exit-code $?
+          name: "Run tests"
+          command: composer test
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/workflows/ & https://circleci.com/docs/configuration-reference/#workflows

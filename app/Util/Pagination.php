@@ -16,7 +16,7 @@ class Pagination
 
     public function __construct(Request $request)
     {
-        $this->pageSize = $request->get('page_size', self::DEFAULT_PAGE_SIZE);
+        $this->pageSize = (int) $request->get('page_size', self::DEFAULT_PAGE_SIZE);
     }
 
     public function getPageSize()

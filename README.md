@@ -9,8 +9,8 @@ Huitzilopochtli is an open source purchases and sales management API developed w
 ## Setup
 
 - [PostgreSQL](http://www.postgresql.org) (>= 9.3)
-- [PHP](http://php.net) (~ 7.4)
-- [Composer](https://getcomposer.org/) (~ 2.7.7)
+- [PHP](http://php.net) (>= 8.3)
+- [Composer](https://getcomposer.org/) (~ 2.8)
 
 ## Installation
 

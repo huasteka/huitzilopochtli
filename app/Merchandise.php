@@ -2,12 +2,14 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Merchandise extends Model
 {
 
+    use HasFactory;
     use SoftDeletes;
 
     const RETAIL_PRICE = 'retail_price';

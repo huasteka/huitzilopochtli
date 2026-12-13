@@ -6,11 +6,11 @@ class DeliveryAddressTest extends TestCase
     public function testShouldFindAllDeliveryAddresssRequest()
     {
         $deliveryAddressQuantity = 10;
-        $deliveryAddressList = factory(App\DeliveryAddress::class)
-            ->times($deliveryAddressQuantity)
+        $deliveryAddressList = App\DeliveryAddress::factory()
+            ->count($deliveryAddressQuantity)
             ->create()
             ->each(function (App\DeliveryAddress $dA) {
-                $dA->contacts()->save(factory(App\Contact::class)->make());
+                $dA->contacts()->save(App\Contact::factory()->make());
             });
         $deliveryAddressList = $this->convertObjectToArray($deliveryAddressList);
         $this->assertThat(count($deliveryAddressList), $this->equalTo($deliveryAddressQuantity));
@@ -41,8 +41,8 @@ class DeliveryAddressTest extends TestCase
 
     public function testShouldFindOneDeliveryAddressRequest()
     {
-        $deliveryAddress = factory(App\DeliveryAddress::class)->create();
-        $contact = $deliveryAddress->contacts()->save(factory(App\Contact::class)->make());
+        $deliveryAddress = App\DeliveryAddress::factory()->create();
+        $contact = $deliveryAddress->contacts()->save(App\Contact::factory()->make());
         $this->json('GET', "/api/delivery_addresses/{$deliveryAddress->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_OK)
             ->seeJson([App\DeliveryAddress::IS_DEFAULT => $deliveryAddress->getAttribute(App\DeliveryAddress::IS_DEFAULT)])
@@ -57,7 +57,7 @@ class DeliveryAddressTest extends TestCase
 
     public function testShouldCreateDeliveryAddressWithContactRequest()
     {
-        $contact = factory(App\Contact::class)->make();
+        $contact = App\Contact::factory()->make();
         $contact->setAttribute(App\DeliveryAddress::IS_DEFAULT, true);
         $deliveryAddressArray = $this->convertObjectToArray($contact);
         $this->json('POST', '/api/delivery_addresses', $deliveryAddressArray)
@@ -76,8 +76,8 @@ class DeliveryAddressTest extends TestCase
 
     public function testShouldUpdateDeliveryAddressRequest()
     {
-        $deliveryAddress = factory(App\DeliveryAddress::class)->create();
-        $contact = $deliveryAddress->contacts()->save(factory(App\Contact::class)->make());
+        $deliveryAddress = App\DeliveryAddress::factory()->create();
+        $contact = $deliveryAddress->contacts()->save(App\Contact::factory()->make());
         $contact->setAttribute(App\Contact::ADDRESS, 'This is an updated address');
         $contact->setAttribute(App\Contact::ADDRESS_COMPLEMENT, 'This is an updated address complement');
         $contact->setAttribute(App\Contact::PHONE, '+66 66 6666-6666');
@@ -98,8 +98,8 @@ class DeliveryAddressTest extends TestCase
 
     public function testShouldDestroyDeliveryAddressRequest()
     {
-        $deliveryAddress = factory(App\DeliveryAddress::class)->create();
-        $contact = $deliveryAddress->contacts()->save(factory(App\Contact::class)->make());
+        $deliveryAddress = App\DeliveryAddress::factory()->create();
+        $contact = $deliveryAddress->contacts()->save(App\Contact::factory()->make());
         $deliveryAddressArray = $this->convertObjectToArray($deliveryAddress);
         $this->json('DELETE', "/api/delivery_addresses/{$deliveryAddress->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)

@@ -9,10 +9,10 @@ abstract class DeliverableTest extends TestCase
      */
     protected function createMerchandises($amount)
     {
-        $merchandiseList = factory(App\Merchandise::class)->times($amount)->make();
+        $merchandiseList = App\Merchandise::factory()->count($amount)->make();
         /* @var $merchandise App\Merchandise */
         foreach ($merchandiseList as $merchandise) {
-            $merchandise->setAttribute('product_id', factory(App\Product::class)->create()->getKey());
+            $merchandise->setAttribute('product_id', App\Product::factory()->create()->getKey());
             $resultSet[] = $merchandise->save();
         }
         return $merchandiseList;
@@ -23,9 +23,9 @@ abstract class DeliverableTest extends TestCase
      */
     protected function createDelivery()
     {
-        $deliveryAddress = factory(App\DeliveryAddress::class)->create();
-        $deliveryAddress->contacts()->save(factory(App\Contact::class)->make());
-        $delivery = factory(App\Delivery::class)->make();
+        $deliveryAddress = App\DeliveryAddress::factory()->create();
+        $deliveryAddress->contacts()->save(App\Contact::factory()->make());
+        $delivery = App\Delivery::factory()->make();
         $delivery->setAttribute('delivery_address_id', $deliveryAddress->getKey());
         return $delivery;
     }
@@ -35,9 +35,9 @@ abstract class DeliverableTest extends TestCase
      */
     protected function createDeliveryWithAddressAndContacts()
     {
-        $deliveryAddress = factory(App\DeliveryAddress::class)->make();
-        $deliveryAddress->setAttribute('contacts', [factory(App\Contact::class)->make()]);
-        $delivery = factory(App\Delivery::class)->make();
+        $deliveryAddress = App\DeliveryAddress::factory()->make();
+        $deliveryAddress->setAttribute('contacts', [App\Contact::factory()->make()]);
+        $delivery = App\Delivery::factory()->make();
         $delivery->setAttribute('delivery_address', $deliveryAddress);
         return $delivery;
     }
