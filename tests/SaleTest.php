@@ -96,8 +96,8 @@ class SaleTest extends DeliverableTest
      */
     private function createSale($amount)
     {
-        return factory(App\Sale::class)
-            ->times($amount)
+        return App\Sale::factory()
+            ->count($amount)
             ->create()
             ->each(function (App\Sale $sale) {
                 $sale->delivery()->save($this->createDelivery());
@@ -113,9 +113,9 @@ class SaleTest extends DeliverableTest
 
     private function createSaleRequest(App\Delivery $delivery)
     {
-        $clientId = factory(App\Client::class)->create()->getKey();
+        $clientId = App\Client::factory()->create()->getKey();
         
-        $sale = factory(App\Sale::class)->make();
+        $sale = App\Sale::factory()->make();
         $sale->setAttribute('delivery', $delivery);
         $saleRequest = $this->convertObjectToArray($sale);
         $saleRequest['merchandises'] = [];

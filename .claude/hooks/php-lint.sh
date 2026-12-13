@@ -5,7 +5,7 @@
 # .claude/scripts/phpunit.sh, if it already exists (never builds or pulls).
 # Skips silently when neither is available.
 
-IMAGE="huitzilopochtli-test:php7.4"
+IMAGE="huitzilopochtli-test:php8.3"
 
 input="$(cat)"
 

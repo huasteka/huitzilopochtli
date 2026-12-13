@@ -6,13 +6,13 @@
 #   bash .claude/scripts/phpunit.sh --filter testName       # one test
 #   bash .claude/scripts/phpunit.sh --down                  # remove test DB container + network
 #
-# Docker mode: PHP 7.4 image built from .claude/docker/php-test.Dockerfile, a reused
+# Docker mode: PHP 8.3 image built from .claude/docker/php-test.Dockerfile, a reused
 # postgres:9.6-alpine container (DB huitzilopochtli_test, user postgres, no password),
 # and vendor/ kept in a named volume so nothing is written to the host's vendor/.
 
 set -u
 
-IMAGE="huitzilopochtli-test:php7.4"
+IMAGE="huitzilopochtli-test:php8.3"
 NETWORK="huitzilopochtli-test"
 DB_CONTAINER="huitzilopochtli-test-db"
 DB_IMAGE="postgres:9.6-alpine"
@@ -96,6 +96,6 @@ docker run --rm \
   -e DB_USERNAME=postgres \
   -e DB_PASSWORD= \
   -e CACHE_DRIVER=array \
-  -e QUEUE_DRIVER=sync \
+  -e QUEUE_CONNECTION=sync \
   "$IMAGE" \
   sh -c "composer install --no-interaction --no-progress --quiet && vendor/bin/phpunit$args"

@@ -6,7 +6,7 @@ class ProductTest extends TestCase
     public function testShouldFindAllProductsRequest()
     {
         $productQuantity = 10;
-        $productList = factory(App\Product::class)->times($productQuantity)->create();
+        $productList = App\Product::factory()->count($productQuantity)->create();
         $productList = $this->convertObjectToArray($productList);
         $this->assertThat(count($productList), $this->equalTo($productQuantity));
         foreach ($productList as $productInDatabase) {
@@ -29,7 +29,7 @@ class ProductTest extends TestCase
 
     public function testShouldFindOneProductRequest()
     {
-        $product = factory(App\Product::class)->create();
+        $product = App\Product::factory()->create();
         $this->json('GET', "/api/products/{$product->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_OK)
             ->seeJson(['attributes' => [
@@ -41,7 +41,7 @@ class ProductTest extends TestCase
 
     public function testShouldCreateProductRequest()
     {
-        $product = factory(App\Product::class)->make();
+        $product = App\Product::factory()->make();
         $productArray = $this->convertObjectToArray($product);
         $this->json('POST', '/api/products', $productArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -52,9 +52,9 @@ class ProductTest extends TestCase
 
     public function testShouldCreateProductWithMerchandiseRequest()
     {
-        $product = factory(App\Product::class)->make();
+        $product = App\Product::factory()->make();
         $productArray = $this->convertObjectToArray($product);
-        $productArray['merchandise'] = $this->convertObjectToArray(factory(App\Merchandise::class)->make());
+        $productArray['merchandise'] = $this->convertObjectToArray(App\Merchandise::factory()->make());
         $this->json('POST', '/api/products', $productArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
             ->seeJson([App\Product::NAME => $productArray[App\Product::NAME]])
@@ -69,7 +69,7 @@ class ProductTest extends TestCase
     public function testShouldUpdateProductRequest()
     {
         $updatedName = 'This is an updated field';
-        $product = factory(App\Product::class)->create();
+        $product = App\Product::factory()->create();
         $product->setAttribute(App\Product::NAME, $updatedName);
         $productArray = $this->convertObjectToArray($product);
         $this->json('PUT', "/api/products/{$product->getKey()}", $productArray)
@@ -82,7 +82,7 @@ class ProductTest extends TestCase
 
     public function testShouldDestroyProductRequest()
     {
-        $product = factory(App\Product::class)->create();
+        $product = App\Product::factory()->create();
         $productArray = $this->convertObjectToArray($product);
         $this->json('DELETE', "/api/products/{$product->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)

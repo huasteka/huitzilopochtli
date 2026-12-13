@@ -6,11 +6,11 @@ class MerchandiseTest extends TestCase
     public function testShouldFindAllMerchandisesRequest()
     {
         $productsQuantity = 10;
-        $collection = factory(App\Product::class)
-            ->times($productsQuantity)
+        $collection = App\Product::factory()
+            ->count($productsQuantity)
             ->create()
             ->each(function (App\Product $product) {
-                $product->merchandises()->save(factory(App\Merchandise::class)->make());
+                $product->merchandises()->save(App\Merchandise::factory()->make());
             });
         $productsList = $collection->all();
         $this->assertThat(count($productsList), $this->equalTo($productsQuantity));
@@ -42,10 +42,10 @@ class MerchandiseTest extends TestCase
 
     public function testShouldFindOneMerchandiseRequest()
     {
-        $merchandise = factory(App\Product::class)
+        $merchandise = App\Product::factory()
             ->create()
             ->merchandises()
-            ->save(factory(App\Merchandise::class)->make());
+            ->save(App\Merchandise::factory()->make());
         $this->json('GET', "/api/merchandises/{$merchandise->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_OK)
             ->seeJson([App\Merchandise::RETAIL_PRICE => $merchandise->getAttribute(App\Merchandise::RETAIL_PRICE)])
@@ -54,8 +54,8 @@ class MerchandiseTest extends TestCase
 
     public function testShouldCreateMerchandiseRequest()
     {
-        $product = factory(App\Product::class)->create();
-        $merchandise = factory(App\Merchandise::class)->make();
+        $product = App\Product::factory()->create();
+        $merchandise = App\Merchandise::factory()->make();
         $merchandiseArray = $this->convertObjectToArray($merchandise);
         $merchandiseArray['product_id'] = $product->getKey();
         $this->json('POST', '/api/merchandises', $merchandiseArray)
@@ -66,9 +66,9 @@ class MerchandiseTest extends TestCase
 
     public function testShouldCreateMerchandiseWithProductRequest()
     {
-        $merchandise = factory(App\Merchandise::class)->make();
+        $merchandise = App\Merchandise::factory()->make();
         $merchandiseArray = $this->convertObjectToArray($merchandise);
-        $productArray = $this->convertObjectToArray(factory(App\Product::class)->make());
+        $productArray = $this->convertObjectToArray(App\Product::factory()->make());
         $merchandiseArray['product'] = $productArray;
         $this->json('POST', '/api/merchandises', $merchandiseArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -81,10 +81,10 @@ class MerchandiseTest extends TestCase
 
     public function testShouldUpdateMerchandiseRequest()
     {
-        $merchandise = factory(App\Product::class)
+        $merchandise = App\Product::factory()
             ->create()
             ->merchandises()
-            ->save(factory(App\Merchandise::class)->make());
+            ->save(App\Merchandise::factory()->make());
         $merchandise->setAttribute(App\Merchandise::PURCHASE_PRICE, 666.66);
         $merchandise->setAttribute(App\Merchandise::RETAIL_PRICE, 666.66);
         $merchandiseArray = $this->convertObjectToArray($merchandise);
@@ -95,10 +95,10 @@ class MerchandiseTest extends TestCase
 
     public function testShouldDestroyMerchandiseRequest()
     {
-        $merchandise = factory(App\Product::class)
+        $merchandise = App\Product::factory()
             ->create()
             ->merchandises()
-            ->save(factory(App\Merchandise::class)->make());
+            ->save(App\Merchandise::factory()->make());
         $merchandiseArray = $this->convertObjectToArray($merchandise);
         $this->json('DELETE', "/api/merchandises/{$merchandise->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)

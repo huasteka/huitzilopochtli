@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM php:7.4-fpm-alpine
+FROM php:8.3-fpm-alpine
 
 RUN apk add --update libpq-dev && docker-php-ext-install pgsql pdo_pgsql
 

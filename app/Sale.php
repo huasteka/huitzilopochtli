@@ -2,8 +2,12 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 final class Sale extends Deliverable
 {
+
+    use HasFactory;
 
     const RELATIONSHIP_MERCHANDISES_SOLD = 'merchandisesSold';
 

@@ -6,7 +6,7 @@ class ClientTest extends TestCase
     public function testShouldFindAllClientsRequest()
     {
         $clientQuantity = 10;
-        $clientList = factory(App\Client::class)->times($clientQuantity)->create();
+        $clientList = App\Client::factory()->count($clientQuantity)->create();
         $clientList = $this->convertObjectToArray($clientList);
         $this->assertThat(count($clientList), $this->equalTo($clientQuantity));
         foreach ($clientList as $clientInDatabase) {
@@ -28,7 +28,7 @@ class ClientTest extends TestCase
 
     public function testShouldFindOneClientRequest()
     {
-        $client = factory(App\Client::class)->create();
+        $client = App\Client::factory()->create();
         $this->json('GET', "/api/clients/{$client->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_OK)
             ->seeJson([App\Client::NAME => $client->getAttribute(App\Client::NAME)])
@@ -37,7 +37,7 @@ class ClientTest extends TestCase
 
     public function testShouldCreateClientRequest()
     {
-        $client = factory(App\Client::class)->make();
+        $client = App\Client::factory()->make();
         $clientArray = $this->convertObjectToArray($client);
         $this->json('POST', '/api/clients', $clientArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -48,8 +48,8 @@ class ClientTest extends TestCase
     public function testShouldCreateClientWithContactRequest()
     {
         $contactQuantity = 3;
-        $contacts = factory(App\Contact::class)->times($contactQuantity)->make();
-        $client = factory(App\Client::class)->make();
+        $contacts = App\Contact::factory()->count($contactQuantity)->make();
+        $client = App\Client::factory()->make();
         $client->setAttribute(App\Contactable::RELATIONSHIP_CONTACTS, $contacts);
         $clientArray = $this->convertObjectToArray($client);
         $httpRequest = $this->json('POST', '/api/clients', $clientArray)
@@ -69,7 +69,7 @@ class ClientTest extends TestCase
 
     public function testShouldUpdateClientRequest()
     {
-        $client = factory(App\Client::class)->create();
+        $client = App\Client::factory()->create();
         $client->setAttribute(App\Client::NAME, 'This is an updated field');
         $clientArray = $this->convertObjectToArray($client);
         $this->json('PUT', "/api/clients/{$client->getKey()}", $clientArray)
@@ -79,7 +79,7 @@ class ClientTest extends TestCase
 
     public function testShouldDestroyClientRequest()
     {
-        $client = factory(App\Client::class)->create();
+        $client = App\Client::factory()->create();
         $clientArray = $this->convertObjectToArray($client);
         $this->json('DELETE', "/api/clients/{$client->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)
@@ -88,8 +88,8 @@ class ClientTest extends TestCase
 
     public function testShouldCreateContactOnClient()
     {
-        $client = factory(App\Client::class)->create();
-        $contact = factory(App\Contact::class)->make();
+        $client = App\Client::factory()->create();
+        $contact = App\Contact::factory()->make();
         $contactArray = $this->convertObjectToArray($contact);
         $this->json('POST', "/api/clients/{$client->getKey()}/contacts", $contactArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -98,8 +98,8 @@ class ClientTest extends TestCase
 
     public function testShouldUpdateContactOnClient()
     {
-        $contact = factory(App\Contact::class)->make();
-        $client = factory(App\Client::class)->create();
+        $contact = App\Contact::factory()->make();
+        $client = App\Client::factory()->create();
         $contactId = $client->contacts()->save($contact)->getKey();
         $updatedCityName = 'Gothan Test City';
         $contactArray = $this->convertObjectToArray($contact);
@@ -111,8 +111,8 @@ class ClientTest extends TestCase
 
     public function testShouldDeleteContactOnClient()
     {
-        $contact = factory(App\Contact::class)->make();
-        $client = factory(App\Client::class)->create();
+        $contact = App\Contact::factory()->make();
+        $client = App\Client::factory()->create();
         $contactId = $client->contacts()->save($contact)->getKey();
         $this->json('DELETE', "/api/clients/{$client->getKey()}/contacts/{$contactId}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)

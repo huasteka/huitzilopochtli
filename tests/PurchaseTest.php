@@ -96,8 +96,8 @@ class PurchaseTest extends DeliverableTest
      */
     private function createPurchase($amount)
     {
-        return factory(App\Purchase::class)
-            ->times($amount)
+        return App\Purchase::factory()
+            ->count($amount)
             ->create()
             ->each(function (App\Purchase $purchase) {
                 $purchase->delivery()->save($this->createDelivery());
@@ -113,9 +113,9 @@ class PurchaseTest extends DeliverableTest
 
     private function createPurchaseRequest(App\Delivery $delivery)
     {
-        $supplierId = factory(App\Supplier::class)->create()->getKey();
+        $supplierId = App\Supplier::factory()->create()->getKey();
         
-        $purchase = factory(App\Purchase::class)->make();
+        $purchase = App\Purchase::factory()->make();
         $purchase->setAttribute('delivery', $delivery);
         $purchaseRequest = $this->convertObjectToArray($purchase);
         $purchaseRequest['merchandises'] = [];

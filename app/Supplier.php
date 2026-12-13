@@ -2,11 +2,13 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Supplier extends Contactable
 {
 
+    use HasFactory;
     use SoftDeletes;
 
     const NAME = 'name';

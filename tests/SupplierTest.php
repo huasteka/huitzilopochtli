@@ -6,7 +6,7 @@ class SupplierTest extends TestCase
     public function testShouldFindAllSuppliersRequest()
     {
         $supplierQuantity = 10;
-        $supplierList = factory(App\Supplier::class)->times($supplierQuantity)->create();
+        $supplierList = App\Supplier::factory()->count($supplierQuantity)->create();
         $supplierList = $this->convertObjectToArray($supplierList);
         $this->assertThat(count($supplierList), $this->equalTo($supplierQuantity));
         foreach ($supplierList as $supplierInDatabase) {
@@ -29,7 +29,7 @@ class SupplierTest extends TestCase
 
     public function testShouldFindOneSupplierRequest()
     {
-        $supplier = factory(App\Supplier::class)->create();
+        $supplier = App\Supplier::factory()->create();
         $this->json('GET', "/api/suppliers/{$supplier->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_OK)
             ->seeJson([App\Supplier::NAME => $supplier->getAttribute(App\Supplier::NAME)])
@@ -39,7 +39,7 @@ class SupplierTest extends TestCase
 
     public function testShouldCreateSupplierRequest()
     {
-        $supplier = factory(App\Supplier::class)->make();
+        $supplier = App\Supplier::factory()->make();
         $supplierArray = $this->convertObjectToArray($supplier);
         $this->json('POST', '/api/suppliers', $supplierArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -51,8 +51,8 @@ class SupplierTest extends TestCase
     public function testShouldCreateSupplierWithContactRequest()
     {
         $contactQuantity = 3;
-        $contacts = factory(App\Contact::class)->times($contactQuantity)->make();
-        $supplier = factory(App\Supplier::class)->make();
+        $contacts = App\Contact::factory()->count($contactQuantity)->make();
+        $supplier = App\Supplier::factory()->make();
         $supplier->setAttribute(App\Supplier::RELATIONSHIP_CONTACTS, $contacts);
         $supplierArray = $this->convertObjectToArray($supplier);
         $httpRequest = $this->json('POST', '/api/suppliers', $supplierArray)
@@ -75,7 +75,7 @@ class SupplierTest extends TestCase
     {
         $updatedName = 'This is an updated field';
         $updatedTradeName = 'This is another updated field';
-        $supplier = factory(App\Supplier::class)->create();
+        $supplier = App\Supplier::factory()->create();
         $supplier->setAttribute(App\Supplier::NAME, $updatedName);
         $supplier->setAttribute(App\Supplier::TRADE_NAME, $updatedTradeName);
         $supplierArray = $this->convertObjectToArray($supplier);
@@ -90,7 +90,7 @@ class SupplierTest extends TestCase
 
     public function testShouldDestroySupplierRequest()
     {
-        $supplier = factory(App\Supplier::class)->create();
+        $supplier = App\Supplier::factory()->create();
         $supplierArray = $this->convertObjectToArray($supplier);
         $this->json('DELETE', "/api/suppliers/{$supplier->getKey()}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)
@@ -99,8 +99,8 @@ class SupplierTest extends TestCase
 
     public function testShouldCreateContactOnSupplier()
     {
-        $supplier = factory(App\Supplier::class)->create();
-        $contact = factory(App\Contact::class)->make();
+        $supplier = App\Supplier::factory()->create();
+        $contact = App\Contact::factory()->make();
         $contactArray = $this->convertObjectToArray($contact);
         $this->json('POST', "/api/suppliers/{$supplier->getKey()}/contacts", $contactArray)
             ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED)
@@ -109,8 +109,8 @@ class SupplierTest extends TestCase
 
     public function testShouldUpdateContactOnSupplier()
     {
-        $contact = factory(App\Contact::class)->make();
-        $supplier = factory(App\Supplier::class)->create();
+        $contact = App\Contact::factory()->make();
+        $supplier = App\Supplier::factory()->create();
         $contactId = $supplier->contacts()->save($contact)->getKey();
         $updatedCityName = 'Gothan Test City';
         $contactArray = $this->convertObjectToArray($contact);
@@ -122,8 +122,8 @@ class SupplierTest extends TestCase
 
     public function testShouldDeleteContactOnSupplier()
     {
-        $contact = factory(App\Contact::class)->make();
-        $supplier = factory(App\Supplier::class)->create();
+        $contact = App\Contact::factory()->make();
+        $supplier = App\Supplier::factory()->create();
         $contactId = $supplier->contacts()->save($contact)->getKey();
         $this->json('DELETE', "/api/suppliers/{$supplier->getKey()}/contacts/{$contactId}")
             ->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT)
