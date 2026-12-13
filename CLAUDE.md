@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Huitzilopochtli is a purchases and sales management REST API built on **Lumen 6** (PHP 7.4), returning **JSON:API** documents via `neomerx/json-api` v4. This repo is a git submodule of the parent `ometeotl` repository (`.git` is a gitdir pointer).
+Huitzilopochtli is a purchases and sales management REST API built on **Lumen 11** (PHP 8.3), returning **JSON:API** documents via `neomerx/json-api` v4. This repo is a git submodule of the parent `ometeotl` repository (`.git` is a gitdir pointer).
 
 ## Commands
 
@@ -14,7 +14,7 @@ cp .env.example .env                  # then set DB_* (CI and production use pgs
 php artisan migrate                   # run migrations
 php -S localhost:9701 -t public       # serve locally (Docker image uses port 9704)
 
-vendor/bin/phpunit                    # run all tests
+vendor/bin/phpunit                    # run all tests (PHPUnit 12)
 vendor/bin/phpunit tests/ProductTest.php                       # one test file
 vendor/bin/phpunit --filter testShouldCreateProductRequest     # one test method
 composer test                         # tests + clover coverage (needs Xdebug, XDEBUG_MODE=coverage)
@@ -25,7 +25,7 @@ npm run apidoc                        # regenerate API docs into public/ from @a
 
 Tests are HTTP-level feature tests that use `DatabaseMigrations` + `DatabaseTransactions`, so they need a real database reachable via `.env` (CI uses PostgreSQL 9.6 with database `huitzilopochtli_test`). There is no linter configured.
 
-When PHP isn't installed locally, use `bash .claude/scripts/phpunit.sh [phpunit args]`: it runs the suite in Docker (PHP 7.4 + a throwaway Postgres 9.6, like CI) and falls back to local `vendor/bin/phpunit` when PHP, `vendor/` and `.env` exist. `bash .claude/scripts/phpunit.sh --down` removes the test database container. Project hooks in `.claude/` block edits to existing files in `database/migrations/` (add a new migration instead) and syntax-check PHP files after each edit.
+When PHP isn't installed locally, use `bash .claude/scripts/phpunit.sh [phpunit args]`: it runs the suite in Docker (PHP 8.3 + a throwaway Postgres 9.6, like CI) and falls back to local `vendor/bin/phpunit` when PHP, `vendor/` and `.env` exist. `bash .claude/scripts/phpunit.sh --down` removes the test database container. Project hooks in `.claude/` block edits to existing files in `database/migrations/` (add a new migration instead) and syntax-check PHP files after each edit.
 
 ## Architecture
 
@@ -48,4 +48,5 @@ When PHP isn't installed locally, use `bash .claude/scripts/phpunit.sh [phpunit 
 - Models (in `app/`, not `app/Models`) declare attribute names and relationship names as class constants (`Product::NAME`, `Deliverable::RELATIONSHIP_DELIVERY`); use these constants rather than string literals in readers, validators, schemas and tests.
 - Every model has a JSON:API schema in `app/Schemas/` (extends `Neomerx\JsonApi\Schema\BaseSchema`).
 - Controller and schema docblocks carry apidoc annotations (`@api`, `@apiDefine`, `@apiUse`); keep them updated when changing endpoints or payloads, since `public/` docs are generated from them.
-- Test data comes from factories in `database/factories/ModelFactory.php`.
+- Test data comes from class factories in `database/factories/` (`Database\Factories\XFactory`, one per model, used as `App\X::factory()`; models opt in with `HasFactory` and factories set `$model`).
+- Model timestamps serialise as ISO-8601 when a model is JSON-encoded directly (e.g. nested `contacts` on delivery addresses).

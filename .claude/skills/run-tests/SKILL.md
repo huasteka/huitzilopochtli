@@ -1,6 +1,6 @@
 ---
 name: run-tests
-description: Run the huitzilopochtli PHPUnit suite, a single test file, or a single test method. Works without a local PHP install by running PHP 7.4 and PostgreSQL 9.6 in Docker, like CI.
+description: Run the huitzilopochtli PHPUnit suite, a single test file, or a single test method. Works without a local PHP install by running PHP 8.3 and PostgreSQL 9.6 in Docker, like CI.
 ---
 
 # Running the tests
@@ -15,7 +15,7 @@ Argument (optional): a test file path (`tests/ProductTest.php`) or a test method
    ```
    Any extra arguments go straight to phpunit.
    - **Local mode** is used when `php`, `vendor/bin/phpunit` and `.env` all exist; the database comes from `.env`.
-   - **Docker mode** otherwise: it builds `huitzilopochtli-test:php7.4` from `.claude/docker/php-test.Dockerfile`, starts or reuses the container `huitzilopochtli-test-db` (`postgres:9.6-alpine`, database `huitzilopochtli_test`), and runs `composer install` + phpunit with the repo mounted. `vendor/` lives in the Docker volume `huitzilopochtli-vendor`, not on the host.
+   - **Docker mode** otherwise: it builds `huitzilopochtli-test:php8.3` from `.claude/docker/php-test.Dockerfile`, starts or reuses the container `huitzilopochtli-test-db` (`postgres:9.6-alpine`, database `huitzilopochtli_test`), and runs `composer install` + phpunit with the repo mounted. `vendor/` lives in the Docker volume `huitzilopochtli-vendor`, not on the host.
    - The first Docker run builds the image and pulls Postgres, so it takes a few minutes; give the command a long timeout (10 minutes). Later runs take seconds plus the suite time.
 
 2. **Report** the phpunit summary line (`OK (N tests, M assertions)` or `Tests: N, Assertions: M, Failures: F`) and, for each failure or error, the test name, expected vs actual, and `file:line`. Don't paraphrase a failure into a pass.
