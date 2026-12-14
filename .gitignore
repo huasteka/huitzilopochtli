@@ -7,6 +7,7 @@ Homestead.yaml
 /public
 /node_modules
 .phpunit.result.cache
+clover.xml
 
 .claude/settings.local.json
 DIAGNOSTIC.md

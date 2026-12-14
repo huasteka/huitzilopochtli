@@ -1,2 +1,11 @@
 DIAGNOSTIC.md
 UPDATE_PLAN.md
+.git
+.claude
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+clover.xml
+vendor/
+node_modules/

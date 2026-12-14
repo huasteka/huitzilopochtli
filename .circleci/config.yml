@@ -4,6 +4,7 @@ version: 2.1
 
 orbs:
   php: circleci/php@1.1.0
+  codecov: codecov/codecov@6.1.0
 
 # Define a job to be invoked later in a workflow.
 # See: https://circleci.com/docs/jobs-steps/#jobs-overview & https://circleci.com/docs/configuration-reference/#jobs
@@ -15,11 +16,11 @@ jobs:
       # Specify the version you desire here
       # See: https://circleci.com/developer/images/image/cimg/base
       - image: cimg/php:8.3
-      - image: cimg/postgres:9.6
+      - image: cimg/postgres:19.0
         environment:
           POSTGRES_DB: huitzilopochtli_test
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ""
+          POSTGRES_HOST_AUTH_METHOD: trust
 
     environment:
       APP_ENV: testing 
@@ -55,6 +56,12 @@ jobs:
       - run:
           name: "Run tests"
           command: composer test
+      # The orb reads the upload token from CODECOV_TOKEN, which is set in the
+      # CircleCI project settings (never in this file).
+      - codecov/upload:
+          files: ./clover.xml
+          disable_search: true
+          fail_on_error: true
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/workflows/ & https://circleci.com/docs/configuration-reference/#workflows

@@ -23,9 +23,9 @@ npm install                           # also runs `npm run apidoc` (postinstall)
 npm run apidoc                        # regenerate API docs into public/ from @api annotations
 ```
 
-Tests are HTTP-level feature tests that use `DatabaseMigrations` + `DatabaseTransactions`, so they need a real database reachable via `.env` (CI uses PostgreSQL 9.6 with database `huitzilopochtli_test`). There is no linter configured.
+Tests are HTTP-level feature tests that use `DatabaseMigrations` + `DatabaseTransactions`, so they need a real database reachable via `.env` (CI uses PostgreSQL 19 with database `huitzilopochtli_test`). There is no linter configured.
 
-When PHP isn't installed locally, use `bash .claude/scripts/phpunit.sh [phpunit args]`: it runs the suite in Docker (PHP 8.3 + a throwaway Postgres 9.6, like CI) and falls back to local `vendor/bin/phpunit` when PHP, `vendor/` and `.env` exist. `bash .claude/scripts/phpunit.sh --down` removes the test database container. Project hooks in `.claude/` block edits to existing files in `database/migrations/` (add a new migration instead) and syntax-check PHP files after each edit.
+When PHP isn't installed locally, use `bash .claude/scripts/phpunit.sh [phpunit args]`: it runs the suite in Docker (PHP 8.3 + a throwaway Postgres 19, like CI) and falls back to local `vendor/bin/phpunit` when PHP, `vendor/` and `.env` exist. `bash .claude/scripts/phpunit.sh --down` removes the test database container. Project hooks in `.claude/` block edits to existing files in `database/migrations/` (add a new migration instead) and syntax-check PHP files after each edit.
 
 ## Architecture
 
