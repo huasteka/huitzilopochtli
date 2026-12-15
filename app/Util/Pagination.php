@@ -11,12 +11,14 @@ use Illuminate\Http\Request;
 class Pagination
 {
     const DEFAULT_PAGE_SIZE = 10;
+    const MAX_PAGE_SIZE = 100;
 
     private $pageSize;
 
     public function __construct(Request $request)
     {
-        $this->pageSize = (int) $request->get('page_size', self::DEFAULT_PAGE_SIZE);
+        $size = filter_var($request->get('page_size'), FILTER_VALIDATE_INT);
+        $this->pageSize = $size === false ? self::DEFAULT_PAGE_SIZE : max(1, min($size, self::MAX_PAGE_SIZE));
     }
 
     public function getPageSize()
