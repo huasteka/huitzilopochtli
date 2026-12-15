@@ -32,7 +32,7 @@ class DeliveryAddressController extends ContactableController
      */
     public function index()
     {
-        return $this->withJsonApi($this->getEncoder()->encodeData(DeliveryAddress::all()));
+        return $this->withJsonApi($this->getEncoder()->encodeData(DeliveryAddress::with('contacts')->get()));
     }
 
     /**

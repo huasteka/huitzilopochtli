@@ -33,7 +33,7 @@ class MerchandiseController extends RestController
     public function index(Request $request)
     {
         $pageSize = Pagination::getInstance($request)->getPageSize();
-        return $this->withJsonApi($this->getEncoder()->encodeData(Merchandise::paginate($pageSize)));
+        return $this->withJsonApi($this->getEncoder()->encodeData(Merchandise::with('product')->orderBy('id')->paginate($pageSize)));
     }
 
     /**

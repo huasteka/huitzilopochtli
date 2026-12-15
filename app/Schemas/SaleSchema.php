@@ -4,6 +4,7 @@ namespace App\Schemas;
 
 use App\Merchandise;
 use App\Sale;
+use Illuminate\Support\Collection;
 use Neomerx\JsonApi\Schema\BaseSchema;
 use Neomerx\JsonApi\Contracts\Schema\ContextInterface;
 
@@ -90,12 +91,12 @@ class SaleSchema extends BaseSchema
     {
         return [
             Sale::RELATIONSHIP_DELIVERY => [
-                self::RELATIONSHIP_DATA => $resource->delivery()->get(),
+                self::RELATIONSHIP_DATA => Collection::wrap($resource->delivery),
                 self::RELATIONSHIP_LINKS_SELF => false,
                 self::RELATIONSHIP_LINKS_RELATED => true,
             ],
             Sale::RELATIONSHIP_MERCHANDISES_SOLD => [
-                self::RELATIONSHIP_DATA => $resource->merchandisesSold()->get(),
+                self::RELATIONSHIP_DATA => Collection::wrap($resource->merchandisesSold),
                 self::RELATIONSHIP_LINKS_SELF => false,
                 self::RELATIONSHIP_LINKS_RELATED => false,
             ],

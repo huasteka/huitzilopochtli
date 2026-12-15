@@ -2,6 +2,7 @@
 namespace App\Schemas;
 
 use App\Delivery;
+use Illuminate\Support\Collection;
 use Neomerx\JsonApi\Schema\BaseSchema;
 use Neomerx\JsonApi\Contracts\Schema\ContextInterface;
 
@@ -59,7 +60,7 @@ class DeliverySchema extends BaseSchema
     {
         return [
             Delivery::RELATIONSHIP_DELIVERY_ADDRESS => [
-                self::RELATIONSHIP_DATA => $resource->address()->get(),
+                self::RELATIONSHIP_DATA => Collection::wrap($resource->address),
                 self::RELATIONSHIP_LINKS_SELF => false,
                 self::RELATIONSHIP_LINKS_RELATED => true,
             ],

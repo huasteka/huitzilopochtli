@@ -57,7 +57,7 @@ class DeliveryAddressSchema extends BaseSchema
     {
         return [
             DeliveryAddress::IS_DEFAULT => $resource->getAttribute(DeliveryAddress::IS_DEFAULT),
-            DeliveryAddress::RELATIONSHIP_CONTACTS => $resource->contacts()->first(),
+            DeliveryAddress::RELATIONSHIP_CONTACTS => $resource->contacts->first(),
         ];
     }
 

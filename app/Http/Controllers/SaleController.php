@@ -24,6 +24,13 @@ use Illuminate\Http\Response;
 class SaleController extends RestController
 {
 
+    // everything the encoder reads, so a page costs the same number of queries whatever its size
+    private const LIST_RELATIONS = [
+        'delivery.address',
+        'merchandisesSold.client.contacts',
+        'merchandisesSold.merchandise.product',
+    ];
+
     private $saleService;
 
     public function __construct(SaleService $saleService)
@@ -44,7 +51,7 @@ class SaleController extends RestController
     public function index(Request $request)
     {
         $pageSize = Pagination::getInstance($request)->getPageSize();
-        $resultSet = Sale::orderBy('created_at', 'desc')->paginate($pageSize);
+        $resultSet = Sale::with(self::LIST_RELATIONS)->orderBy('created_at', 'desc')->orderBy('id', 'desc')->paginate($pageSize);
         return $this->withJsonApi($this->getEncoder()->encodeData($resultSet));
     }
 

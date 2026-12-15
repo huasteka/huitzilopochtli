@@ -13,7 +13,7 @@ class DeliveryFactory extends Factory
     {
         $deliveryTime = $this->faker->numberBetween(1, 30);
         $sentAt = $this->faker->dateTime();
-        $arrivedAt = $sentAt->add(new \DateInterval("P{$deliveryTime}D"));
+        $arrivedAt = (clone $sentAt)->add(new \DateInterval("P{$deliveryTime}D"));
 
         return [
             Delivery::SENT_AT => $sentAt->format('Y-m-d H:m:i'),

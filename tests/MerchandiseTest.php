@@ -93,6 +93,19 @@ class MerchandiseTest extends TestCase
             ->seeInDatabase('merchandises', $merchandiseArray);
     }
 
+    public function testShouldKeepThePurchasePriceWhenAnUpdateOmitsIt()
+    {
+        $product = App\Product::factory()->create();
+        $merchandise = $product->createMerchandise(['retail_price' => 5, 'purchase_price' => 3]);
+
+        $this->json('PUT', "/api/merchandises/{$merchandise->getKey()}", [
+            'product_id' => $product->getKey(),
+            'retail_price' => 7,
+        ])->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT);
+
+        $this->seeInDatabase('merchandises', ['id' => $merchandise->getKey(), 'retail_price' => 7, 'purchase_price' => 3]);
+    }
+
     public function testShouldDestroyMerchandiseRequest()
     {
         $merchandise = App\Product::factory()

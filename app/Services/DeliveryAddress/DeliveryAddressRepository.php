@@ -21,9 +21,6 @@ class DeliveryAddressRepository extends ContactableRepository
     public function create(Request $request)
     {
         $deliveryAddress = new DeliveryAddress($this->readDeliveryAddress($request));
-        if ($deliveryAddress->isDefault()) {
-            DeliveryAddress::where(DeliveryAddress::IS_DEFAULT, '=', true)->update([DeliveryAddress::IS_DEFAULT => false]);
-        }
         if ($deliveryAddress->save()) {
             $deliveryAddress->createContactByAttributes($this->readContactAttributes($request));
         }
@@ -33,10 +30,6 @@ class DeliveryAddressRepository extends ContactableRepository
     public function update(Request $request, DeliveryAddress $deliveryAddress)
     {
         $attributes = $this->readDeliveryAddress($request);
-        $updatedDeliveryAddress = new DeliveryAddress($attributes);
-        if ($updatedDeliveryAddress->isDefault()) {
-            DeliveryAddress::where(DeliveryAddress::IS_DEFAULT, '=', true)->update([DeliveryAddress::IS_DEFAULT => false]);
-        }
 
         $deliveryAddress->update($attributes);
 

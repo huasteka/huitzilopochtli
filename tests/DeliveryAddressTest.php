@@ -96,6 +96,19 @@ class DeliveryAddressTest extends TestCase
             ]);
     }
 
+    public function testShouldKeepOneDefaultAddress()
+    {
+        $first = App\DeliveryAddress::create(['is_default' => true]);
+        $second = App\DeliveryAddress::create(['is_default' => true]);
+
+        $this->assertFalse($first->fresh()->isDefault());
+
+        // saving the default again must not clear it
+        $second->update(['is_default' => 1]);
+
+        $this->assertTrue($second->fresh()->isDefault());
+    }
+
     public function testShouldDestroyDeliveryAddressRequest()
     {
         $deliveryAddress = App\DeliveryAddress::factory()->create();

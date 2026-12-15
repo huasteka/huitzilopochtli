@@ -37,7 +37,7 @@ abstract class DeliverableValidator implements ValidatorInterface
             $rules = [
                 $this->getDeliveryProperty(Delivery::SENT_AT) => 'sometimes|required|date',
                 $this->getDeliveryProperty(Delivery::DELIVERY_TIME) => 'sometimes|required|numeric|min:1',
-                $this->getDeliveryProperty(Delivery::ARRIVED_AT) => 'sometimes|required|date|after:sent_at',
+                $this->getDeliveryProperty(Delivery::ARRIVED_AT) => 'sometimes|required|date|after:delivery.sent_at',
             ];
             if ($this->hasDeliveryAddressId($request)) {
                 $rules = array_merge($rules, [

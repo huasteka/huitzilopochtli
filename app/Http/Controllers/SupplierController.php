@@ -33,7 +33,7 @@ final class SupplierController extends ContactableController
     public function index(Request $request)
     {
         $pageSize = Pagination::getInstance($request)->getPageSize();
-        return $this->withJsonApi($this->getEncoder()->encodeData(Supplier::paginate($pageSize)));
+        return $this->withJsonApi($this->getEncoder()->encodeData(Supplier::with('contacts')->orderBy('id')->paginate($pageSize)));
     }
 
     /**

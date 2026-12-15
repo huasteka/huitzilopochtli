@@ -157,6 +157,35 @@ class SaleTest extends DeliverableTest
         $this->assertEquals([1, 2, 3], $quantities);
     }
 
+    public function testShouldRejectADeliveryThatArrivesBeforeItIsSent()
+    {
+        $merchandise = $this->createMerchandises(1)->first();
+
+        $this->json('POST', '/api/sales', [
+            'code' => 'LATE',
+            'merchandises' => [['id' => $merchandise->getKey(), 'retail_price' => 10, 'quantity' => 1]],
+            'delivery' => ['sent_at' => '2026-02-02', 'arrived_at' => '2026-02-01'],
+        ])->seeStatusCode(422);
+    }
+
+    public function testShouldListSalesWithTheSameQueriesWhateverTheirNumber()
+    {
+        $this->createSale(1);
+        $one = $this->countListQueries();
+        $this->createSale(3);
+
+        $this->assertEquals($one, $this->countListQueries());
+    }
+
+    private function countListQueries()
+    {
+        Illuminate\Support\Facades\DB::flushQueryLog();
+        Illuminate\Support\Facades\DB::enableQueryLog();
+        $this->json('GET', '/api/sales')->seeStatusCode(Illuminate\Http\Response::HTTP_OK);
+
+        return count(Illuminate\Support\Facades\DB::getQueryLog());
+    }
+
     public function testShouldDestroySaleRequest()
     {
         $sale = $this->createSale(1)->first();

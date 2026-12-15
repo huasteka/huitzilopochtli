@@ -3,6 +3,7 @@
 namespace App\Schemas;
 
 use App\Supplier;
+use Illuminate\Support\Collection;
 use Neomerx\JsonApi\Schema\BaseSchema;
 use Neomerx\JsonApi\Contracts\Schema\ContextInterface;
 
@@ -87,7 +88,7 @@ class SupplierSchema extends BaseSchema
     {
         return [
             Supplier::RELATIONSHIP_CONTACTS => [
-                self::RELATIONSHIP_DATA => $resource->contacts()->get(),
+                self::RELATIONSHIP_DATA => Collection::wrap($resource->contacts),
                 self::RELATIONSHIP_LINKS_SELF => false,
                 self::RELATIONSHIP_LINKS_RELATED => true,
             ],

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\JsonResponseFormatter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\JsonResponse;
@@ -23,11 +22,6 @@ abstract class RestController extends BaseController
     protected function createEncoder(array $schemas, array $includedPaths = [])
     {
         return Encoder::instance($schemas)->withIncludedPaths($includedPaths);
-    }
-
-    protected function withJson(JsonResponseFormatter $jsonResponse, $status = 200)
-    {
-        return response()->json($jsonResponse->toArray(), $status);
     }
 
     protected function withStatus($status)

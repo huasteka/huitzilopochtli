@@ -12,7 +12,8 @@ class DeliveryAddressFactory extends Factory
     public function definition()
     {
         return [
-            DeliveryAddress::IS_DEFAULT => $this->faker->boolean(),
+            // only one address can be the default, so a test has to ask for it
+            DeliveryAddress::IS_DEFAULT => false,
         ];
     }
 }

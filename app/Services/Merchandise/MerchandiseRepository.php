@@ -37,7 +37,7 @@ class MerchandiseRepository extends AbstractRepository
 
     public function update(Request $request, Merchandise $merchandise)
     {
-        $merchandise->update($this->readMerchandise($request));
+        $merchandise->update(array_intersect_key($this->readMerchandise($request), $request->all()));
     }
 
     private function readMerchandise(Request $request)

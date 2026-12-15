@@ -2,6 +2,7 @@
 namespace App\Schemas;
 
 use App\Merchandise;
+use Illuminate\Support\Collection;
 use Neomerx\JsonApi\Schema\BaseSchema;
 use Neomerx\JsonApi\Contracts\Schema\ContextInterface;
 
@@ -80,7 +81,7 @@ class MerchandiseSchema extends BaseSchema
     {
         return [
             Merchandise::RELATIONSHIP_PRODUCT => [
-                self::RELATIONSHIP_DATA => $resource->product()->get(),
+                self::RELATIONSHIP_DATA => Collection::wrap($resource->product),
                 self::RELATIONSHIP_LINKS_SELF => false,
                 self::RELATIONSHIP_LINKS_RELATED => true,
             ],
