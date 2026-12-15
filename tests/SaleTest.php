@@ -134,6 +134,29 @@ class SaleTest extends DeliverableTest
         $this->json('POST', '/api/sales', ['code' => 'HALF', 'merchandises' => 'none'])->seeStatusCode(422);
     }
 
+    public function testShouldSendEveryOrderLineWithItsOwnId()
+    {
+        $merchandise = $this->createMerchandises(1)->first();
+        $line = ['id' => $merchandise->getKey(), 'retail_price' => 10, 'quantity' => 1];
+
+        // the same merchandise twice in one order, and again in another order
+        foreach (['FIRST' => [$line, ['quantity' => 2] + $line], 'SECOND' => [['quantity' => 3] + $line]] as $code => $lines) {
+            $this->json('POST', '/api/sales', ['code' => $code, 'merchandises' => $lines])
+                ->seeStatusCode(Illuminate\Http\Response::HTTP_CREATED);
+        }
+
+        $response = json_decode($this->json('GET', '/api/sales')->response->getContent(), true);
+        $sent = array_filter($response['included'], function ($resource) {
+            return strpos($resource['type'], 'merchandises_') === 0;
+        });
+        $quantities = array_map(function ($resource) {
+            return (int) $resource['attributes']['quantity'];
+        }, array_values($sent));
+        sort($quantities);
+
+        $this->assertEquals([1, 2, 3], $quantities);
+    }
+
     public function testShouldDestroySaleRequest()
     {
         $sale = $this->createSale(1)->first();

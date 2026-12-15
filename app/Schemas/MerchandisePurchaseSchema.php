@@ -11,7 +11,7 @@ use Neomerx\JsonApi\Contracts\Schema\ContextInterface;
 /**
  * @apiDefine ResponseMerchandisePurchaseJson
  * @apiSuccess {String="merchandises_purchased"} included.type
- * @apiSuccess {Number} included.id
+ * @apiSuccess {Number} included.id Order line ID, not the merchandise ID
  * @apiSuccess {Object} included.attributes
  * @apiSuccess {Number} included.attributes.purchase_price
  * @apiSuccess {Number} included.attributes.quantity
@@ -79,7 +79,7 @@ class MerchandisePurchaseSchema extends BaseSchema
      */
     public function getId($resource): ?string
     {
-        return $resource->getAttribute(MerchandisePurchase::MERCHANDISE_ID);
+        return (string) $resource->getKey();
     }
 
     /**
