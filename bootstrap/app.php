@@ -62,6 +62,7 @@ $app->middleware([
 
 $app->routeMiddleware([
     'auth' => App\Http\Middleware\Authenticate::class,
+    'can' => App\Http\Middleware\Permit::class,
 ]);
 
 /*

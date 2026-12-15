@@ -44,6 +44,8 @@ To run the database migrations, open a terminal and execute:
 php artisan migrate
 ```
 
+Set `REDIS_URL` (default `redis://localhost:6379`) to the Redis that zacatzontli writes user permissions to.
+
 ## Tests
 
 To execute all tests, open a terminal and execute:
