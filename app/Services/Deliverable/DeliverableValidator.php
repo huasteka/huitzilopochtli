@@ -19,9 +19,9 @@ abstract class DeliverableValidator implements ValidatorInterface
     protected function getValidationRules(Request $request)
     {
         $deliverableRules = [
-            Deliverable::GROSS_VALUE => 'sometimes|required|min:0',
-            Deliverable::NET_VALUE => 'sometimes|required|min:0',
-            Deliverable::DISCOUNT => 'sometimes|required|min:0',
+            Deliverable::GROSS_VALUE => 'sometimes|required|numeric|min:0',
+            Deliverable::NET_VALUE => 'sometimes|required|numeric|min:0',
+            Deliverable::DISCOUNT => 'sometimes|required|numeric|min:0',
         ];
         return array_merge(
             $deliverableRules,
@@ -38,7 +38,7 @@ abstract class DeliverableValidator implements ValidatorInterface
         if ($this->hasDelivery($request)) {
             $rules = [
                 $this->getDeliveryProperty(Delivery::SENT_AT) => 'sometimes|required|date',
-                $this->getDeliveryProperty(Delivery::DELIVERY_TIME) => 'sometimes|required|min:1',
+                $this->getDeliveryProperty(Delivery::DELIVERY_TIME) => 'sometimes|required|numeric|min:1',
                 $this->getDeliveryProperty(Delivery::ARRIVED_AT) => 'sometimes|required|date|after:sent_at',
             ];
             if ($this->hasDeliveryAddressId($request)) {

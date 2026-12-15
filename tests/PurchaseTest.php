@@ -79,6 +79,47 @@ class PurchaseTest extends DeliverableTest
         }
     }
 
+    public function testShouldUpdatePurchaseRequest()
+    {
+        $purchase = $this->createPurchase(1)->first();
+        $merchandise = $this->createMerchandises(1)->first();
+
+        $this->json('PUT', "/api/purchases/{$purchase->getKey()}", [
+            'code' => 'CHANGED',
+            'discount' => 7,
+            'merchandises' => [['id' => $merchandise->getKey(), 'purchase_price' => 10, 'quantity' => 2]],
+        ])->seeStatusCode(Illuminate\Http\Response::HTTP_NO_CONTENT);
+
+        $this->seeInDatabase('purchases', [
+            'id' => $purchase->getKey(),
+            'code' => 'CHANGED',
+            'discount' => 7,
+            'gross_value' => $purchase->gross_value,
+        ]);
+        $this->assertSame(
+            [$merchandise->getKey()],
+            $purchase->merchandises()->pluck('merchandises.id')->all()
+        );
+    }
+
+    public function testShouldNotUpdatePurchaseWithNegativeValuesOrTakenCode()
+    {
+        [$purchase, $other] = $this->createPurchase(2)->all();
+        $url = "/api/purchases/{$purchase->getKey()}";
+        $merchandise = ['id' => $purchase->merchandises()->first()->getKey(), 'purchase_price' => 10, 'quantity' => 2];
+
+        $invalid = [
+            ['code' => $other->code],
+            ['code' => $purchase->code, 'gross_value' => -1],
+            ['code' => $purchase->code, 'merchandises' => []],
+            ['code' => $purchase->code, 'merchandises' => [['quantity' => -5] + $merchandise]],
+            ['code' => $purchase->code, 'merchandises' => [['purchase_price' => -100] + $merchandise]],
+        ];
+        foreach ($invalid as $payload) {
+            $this->json('PUT', $url, $payload)->seeStatusCode(422);
+        }
+    }
+
     public function testShouldDestroyPurchaseRequest()
     {
         $purchase = $this->createPurchase(1)->first();

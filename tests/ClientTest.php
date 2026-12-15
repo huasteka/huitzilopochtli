@@ -3,6 +3,17 @@
 class ClientTest extends TestCase
 {
 
+    // the UI walks through the pages until one comes back short
+    public function testShouldFindClientsPageByPage()
+    {
+        App\Client::factory()->count(3)->create();
+
+        foreach ([1 => 2, 2 => 1, 3 => 0] as $page => $expected) {
+            $this->json('GET', "/api/clients?page={$page}&page_size=2");
+            $this->assertCount($expected, $this->response->json('data'));
+        }
+    }
+
     public function testShouldFindAllClientsRequest()
     {
         $clientQuantity = 10;

@@ -15,7 +15,7 @@ $router->get('/', function () {
     return Illuminate\Support\Facades\File::get(base_path('public') . '/index.html');
 });
 
-$router->group(['prefix' => 'api'], function () use ($router) {
+$router->group(['prefix' => 'api', 'middleware' => 'auth'], function () use ($router) {
     $createRestResource = function (Laravel\Lumen\Routing\Router $router, $controller, $resource_name, $resource_id, callable $routes = null) {
         $router->get("/{$resource_name}", [
             'as' => "{$resource_name}.index",

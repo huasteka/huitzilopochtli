@@ -2,38 +2,37 @@
 
 namespace App\Providers;
 
-use App\User;
-use Illuminate\Support\Facades\Gate;
+use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
+use Illuminate\Auth\GenericUser;
 use Illuminate\Support\ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
-     *
-     * @return void
-     */
-    public function register()
-    {
-        //
-    }
-
-    /**
-     * Boot the authentication services for the application.
-     *
-     * @return void
+     * Accepts the HS256 tokens that zacatzontli issues. Both services must share JWT_SECRET_KEY.
      */
     public function boot()
     {
-        // Here you may define how you wish users to be authenticated for your Lumen
-        // application. The callback which receives the incoming request instance
-        // should return either a User instance or null. You're free to obtain
-        // the User instance via an API token or any other method necessary.
-
         $this->app['auth']->viaRequest('api', function ($request) {
-            if ($request->input('api_token')) {
-                return User::where('api_token', $request->input('api_token'))->first();
+            $secret = env('JWT_SECRET_KEY') ?: throw new \RuntimeException('JWT_SECRET_KEY is not set');
+            $token = $request->bearerToken();
+            if (!$token) {
+                return null;
             }
+
+            try {
+                $claims = JWT::decode($token, new Key($secret, 'HS256'));
+            } catch (\UnexpectedValueException | \DomainException | \InvalidArgumentException) {
+                return null;
+            }
+
+            // the library only checks `exp` when the token has one
+            if (!isset($claims->user_id, $claims->exp)) {
+                return null;
+            }
+
+            return new GenericUser(['id' => $claims->user_id]);
         });
     }
 }

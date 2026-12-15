@@ -6,6 +6,7 @@ use App\MerchandiseSale;
 use App\Sale;
 use App\Services\Deliverable\DeliverableRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @method SaleRequestReader getRequestReader
@@ -29,14 +30,20 @@ class SaleRepository extends DeliverableRepository
     }
 
     /**
-     * TODO Purchased merchandise and delivery information can be updated
-     *
-     * @param Request $request
-     * @param Sale $sale
+     * Changes only what was sent. A merchandise list replaces the whole list.
+     * Delivery changes are rejected by the validator.
      */
     public function update(Request $request, Sale $sale)
     {
+        DB::transaction(function () use ($request, $sale) {
+            $attributes = $this->getRequestReader()->readAttributes($request, Sale::class);
+            $sale->update(array_intersect_key($attributes, $request->all()));
 
+            if ($this->hasMerchandises($request)) {
+                $sale->merchandises()->detach();
+                $this->createMerchandises($request, $sale);
+            }
+        });
     }
 
     private function createMerchandises(Request $request, Sale $sale)

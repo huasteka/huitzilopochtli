@@ -37,8 +37,8 @@ class MerchandiseValidator implements ValidatorInterface
         }
 
         return array_merge($rules, [
-            Merchandise::RETAIL_PRICE => 'required|min:0',
-            Merchandise::PURCHASE_PRICE => 'sometimes|required|min:0',
+            Merchandise::RETAIL_PRICE => 'required|numeric|min:0',
+            Merchandise::PURCHASE_PRICE => 'sometimes|required|numeric|min:0',
         ]);
     }
 

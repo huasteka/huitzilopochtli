@@ -22,8 +22,8 @@ class ProductValidator implements ValidatorInterface
         $rules = [Product::NAME => 'required|min:3'];
         if ($this->hasMerchandise($request)) {
             $rules = array_merge($rules, [
-                $this->getMerchandiseProperty(Merchandise::RETAIL_PRICE) => 'required|min:0',
-                $this->getMerchandiseProperty(Merchandise::PURCHASE_PRICE) => 'sometimes|required|min:0',
+                $this->getMerchandiseProperty(Merchandise::RETAIL_PRICE) => 'required|numeric|min:0',
+                $this->getMerchandiseProperty(Merchandise::PURCHASE_PRICE) => 'sometimes|required|numeric|min:0',
             ]);
         }
         return $rules;

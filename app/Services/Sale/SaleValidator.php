@@ -20,8 +20,13 @@ class SaleValidator extends DeliverableValidator
 
     public function getValidationRulesOnUpdate(Request $request)
     {
+        // the path ends in the id of the record being updated
+        $id = (int) basename($request->path());
+
         return array_merge($this->getValidationRules($request), [
-            Sale::CODE => 'required|exists:sales',
+            Sale::CODE => "required|unique:sales,code,{$id}",
+            static::$requestAttributeMerchandises => 'sometimes|required|array',
+            static::$requestAttributeDelivery => 'prohibited',
         ]);
     }
 
@@ -31,8 +36,8 @@ class SaleValidator extends DeliverableValidator
         if ($this->hasMerchandises($request)) {
             $rules = array_merge($rules, $this->getValidationRulesForMerchandiseClient($request), [
                 $this->getMerchandiseProperty(static::$requestAttributeId) => 'required|exists:merchandises,id',
-                $this->getMerchandiseProperty(MerchandiseSale::QUANTITY) => 'required|min:1',
-                $this->getMerchandiseProperty(MerchandiseSale::RETAIL_PRICE) => 'required|min:0',
+                $this->getMerchandiseProperty(MerchandiseSale::QUANTITY) => 'required|numeric|min:1',
+                $this->getMerchandiseProperty(MerchandiseSale::RETAIL_PRICE) => 'required|numeric|min:0',
             ]);
         }
         return $rules;

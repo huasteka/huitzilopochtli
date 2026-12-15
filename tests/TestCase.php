@@ -6,6 +6,27 @@ abstract class TestCase extends Laravel\Lumen\Testing\TestCase
     use Laravel\Lumen\Testing\DatabaseMigrations;
     use Laravel\Lumen\Testing\DatabaseTransactions;
 
+    /** Send a valid token with every request unless a test turns it off. */
+    protected bool $authenticated = true;
+
+    public function call($method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null)
+    {
+        if ($this->authenticated) {
+            $server += ['HTTP_AUTHORIZATION' => 'Bearer ' . $this->token()];
+        }
+
+        return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+    }
+
+    protected function token(array $claims = [], ?string $secret = null, string $algorithm = 'HS256'): string
+    {
+        return Firebase\JWT\JWT::encode(
+            $claims + ['user_id' => 1, 'exp' => time() + 60],
+            $secret ?? env('JWT_SECRET_KEY'),
+            $algorithm
+        );
+    }
+
     /**
      * Creates the application.
      *
