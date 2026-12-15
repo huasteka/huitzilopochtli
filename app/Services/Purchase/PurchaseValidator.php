@@ -14,7 +14,7 @@ class PurchaseValidator extends DeliverableValidator
     {
         return array_merge($this->getValidationRules($request), [
             Purchase::CODE => 'required|unique:purchases',
-            static::$requestAttributeMerchandises => 'required',
+            static::$requestAttributeMerchandises => 'required|array',
         ]);
     }
 
@@ -34,7 +34,8 @@ class PurchaseValidator extends DeliverableValidator
     {
         $rules = [];
         if ($this->hasMerchandises($request)) {
-            $rules = array_merge($rules, $this->getValidationRulesForMerchandiseSupplier($request), [
+            $rules = array_merge($rules, [
+                $this->getMerchandiseProperty(MerchandisePurchase::SUPPLIER_ID) => 'sometimes|nullable|integer|exists:suppliers,id',
                 $this->getMerchandiseProperty(static::$requestAttributeId) => 'required|exists:merchandises,id',
                 $this->getMerchandiseProperty(MerchandisePurchase::QUANTITY) => 'required|numeric|min:1',
                 $this->getMerchandiseProperty(MerchandisePurchase::PURCHASE_PRICE) => 'required|numeric|min:0',

@@ -120,6 +120,20 @@ class SaleTest extends DeliverableTest
         }
     }
 
+    public function testShouldNotCreateHalfASale()
+    {
+        $merchandise = $this->createMerchandises(1)->first();
+
+        $this->json('POST', '/api/sales', [
+            'code' => 'HALF',
+            'merchandises' => [['id' => $merchandise->getKey(), 'retail_price' => 10, 'quantity' => 2, 'client_id' => 999999]],
+        ])->seeStatusCode(422);
+
+        $this->notSeeInDatabase('sales', ['code' => 'HALF']);
+
+        $this->json('POST', '/api/sales', ['code' => 'HALF', 'merchandises' => 'none'])->seeStatusCode(422);
+    }
+
     public function testShouldDestroySaleRequest()
     {
         $sale = $this->createSale(1)->first();

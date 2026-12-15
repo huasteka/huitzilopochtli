@@ -21,12 +21,14 @@ class SaleRepository extends DeliverableRepository
 
     public function create(Request $request)
     {
-        $sale = new Sale($this->getRequestReader()->readAttributes($request, Sale::class));
-        if ($sale->save()) {
-            $this->createMerchandises($request, $sale);
-            $this->createDelivery($request, $sale);
-        }
-        return $sale;
+        return DB::transaction(function () use ($request) {
+            $sale = new Sale($this->getRequestReader()->readAttributes($request, Sale::class));
+            if ($sale->save()) {
+                $this->createMerchandises($request, $sale);
+                $this->createDelivery($request, $sale);
+            }
+            return $sale;
+        });
     }
 
     /**

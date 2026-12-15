@@ -21,12 +21,14 @@ class PurchaseRepository extends DeliverableRepository
 
     public function create(Request $request)
     {
-        $purchase = new Purchase($this->getRequestReader()->readAttributes($request, Purchase::class));
-        if ($purchase->save()) {
-            $this->createMerchandises($request, $purchase);
-            $this->createDelivery($request, $purchase);
-        }
-        return $purchase;
+        return DB::transaction(function () use ($request) {
+            $purchase = new Purchase($this->getRequestReader()->readAttributes($request, Purchase::class));
+            if ($purchase->save()) {
+                $this->createMerchandises($request, $purchase);
+                $this->createDelivery($request, $purchase);
+            }
+            return $purchase;
+        });
     }
 
     /**

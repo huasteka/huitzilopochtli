@@ -13,16 +13,6 @@ trait DeliverableRequestChecker
     {
         return $request->has(static::$requestAttributeMerchandises);
     }
-    
-    protected function hasSupplierAt(Request $request, $indexAt)
-    {
-        return $request->has($this->getMerchandisePropertyAt(static::$requestAttributeMerchandisesSupplierId, $indexAt));
-    }
-
-    protected function hasClientAt(Request $request, $indexAt)
-    {
-        return $request->has($this->getMerchandisePropertyAt(static::$requestAttributeMerchandisesClientId, $indexAt));
-    }
 
     protected function hasDelivery(Request $request)
     {

@@ -14,7 +14,7 @@ class SaleValidator extends DeliverableValidator
     {
         return array_merge($this->getValidationRules($request), [
             Sale::CODE => 'required|unique:sales',
-            static::$requestAttributeMerchandises => 'required',
+            static::$requestAttributeMerchandises => 'required|array',
         ]);
     }
 
@@ -34,7 +34,8 @@ class SaleValidator extends DeliverableValidator
     {
         $rules = [];
         if ($this->hasMerchandises($request)) {
-            $rules = array_merge($rules, $this->getValidationRulesForMerchandiseClient($request), [
+            $rules = array_merge($rules, [
+                $this->getMerchandiseProperty(MerchandiseSale::CLIENT_ID) => 'sometimes|nullable|integer|exists:clients,id',
                 $this->getMerchandiseProperty(static::$requestAttributeId) => 'required|exists:merchandises,id',
                 $this->getMerchandiseProperty(MerchandiseSale::QUANTITY) => 'required|numeric|min:1',
                 $this->getMerchandiseProperty(MerchandiseSale::RETAIL_PRICE) => 'required|numeric|min:0',

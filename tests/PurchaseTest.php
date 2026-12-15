@@ -120,6 +120,20 @@ class PurchaseTest extends DeliverableTest
         }
     }
 
+    public function testShouldNotCreateHalfAPurchase()
+    {
+        $merchandise = $this->createMerchandises(1)->first();
+
+        $this->json('POST', '/api/purchases', [
+            'code' => 'HALF',
+            'merchandises' => [['id' => $merchandise->getKey(), 'purchase_price' => 10, 'quantity' => 2, 'supplier_id' => 999999]],
+        ])->seeStatusCode(422);
+
+        $this->notSeeInDatabase('purchases', ['code' => 'HALF']);
+
+        $this->json('POST', '/api/purchases', ['code' => 'HALF', 'merchandises' => 'none'])->seeStatusCode(422);
+    }
+
     public function testShouldDestroyPurchaseRequest()
     {
         $purchase = $this->createPurchase(1)->first();
