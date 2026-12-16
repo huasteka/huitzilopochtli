@@ -73,6 +73,6 @@ class Handler extends ExceptionHandler
                 'message' => $errorMessage,
             ]],
         ];
-        return new JsonResponse($jsonResponse);
+        return new JsonResponse($jsonResponse, $statusCode);
     }
 }
